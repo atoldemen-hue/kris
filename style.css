@@ -1,0 +1,364 @@
+:root {
+  --bg: #ffffff;
+  --surface: #fafafa;
+  --text-main: #161616;
+  --text-muted: #6e6e6e;
+  --border: #eaeaea;
+  --accent: #161616;
+  --accent-hover: #333333;
+  --sidebar-width: 340px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  max-width: 1480px;
+  margin: 0 auto;
+}
+
+.sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.sidebar-inner {
+  position: sticky;
+  top: 0;
+  padding: 48px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.brand-signature {
+  font-family: 'Mrs Saint Delafield', cursive;
+  font-size: 3.6rem;
+  line-height: 1;
+  color: var(--text-main);
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: -8px;
+}
+
+.tagline {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.intro-text {
+  font-size: 0.92rem;
+  font-weight: 300;
+  color: #3a3a3a;
+  line-height: 1.65;
+}
+
+.cta-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 54px;
+  padding: 15px 22px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: #ffffff;
+  border: 1px solid var(--accent);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: var(--text-main);
+  border: 1.5px solid var(--text-main);
+}
+
+.btn-secondary:hover {
+  background-color: #f4f4f4;
+}
+
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.side-nav a {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.side-nav a:hover {
+  color: var(--text-main);
+}
+
+.content {
+  flex: 1;
+  padding: 48px 56px 32px;
+}
+
+.editorial-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.grid-col {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.photo-card {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--surface);
+  cursor: zoom-in;
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.photo-card:hover img {
+  transform: scale(1.025);
+}
+
+.text-block {
+  padding: 12px 4px;
+}
+
+.text-block.compact {
+  padding-top: 0;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.text-block h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2.1rem;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  color: var(--text-main);
+}
+
+.text-block p {
+  font-size: 0.94rem;
+  font-weight: 300;
+  color: #3a3a3a;
+  line-height: 1.7;
+}
+
+.inline-cta {
+  margin-top: 22px;
+  max-width: 340px;
+}
+
+.cta-card {
+  background-color: var(--surface);
+  padding: 32px 28px;
+  border: 1px solid var(--border);
+}
+
+.cta-card .cta-group {
+  margin-top: 22px;
+}
+
+.footer {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+.scroll-top {
+  background: none;
+  border: 1px solid var(--border);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--text-main);
+  font-size: 1rem;
+  transition: background-color 0.2s ease;
+}
+
+.scroll-top:hover {
+  background-color: var(--surface);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 15, 15, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 1000;
+}
+
+.lightbox.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox img {
+  max-width: 92vw;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 28px;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 2.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-inner {
+    position: static;
+    padding: 36px 20px 32px;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .intro-text {
+    max-width: 480px;
+  }
+
+  .cta-group {
+    max-width: 420px;
+  }
+
+  .side-nav {
+    flex-direction: row;
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+    margin-top: 8px;
+    padding-top: 18px;
+  }
+
+  .content {
+    padding: 28px 20px 24px;
+  }
+
+  .editorial-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .grid-col {
+    gap: 28px;
+  }
+
+  .inline-cta {
+    max-width: 100%;
+  }
+}
